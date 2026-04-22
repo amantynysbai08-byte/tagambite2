@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Food Waste Reduction Platform — Interaction Design & UI Sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#1a6b3c; --gm:#2e9d5e; --gl:#4ebe82; --gp:#e6f7ee; --gw:#f0faf5;
+  --orange:#c95b1a; --om:#e97b3a; --ol:#f59e5a; --op:#fff3e8;
+  --blue:#1e4fa3; --bm:#3b6fd4; --bl:#6b9cf0; --bp:#e8f0ff;
+  --cream:#fffdf7; --sand:#f5f0e8; --white:#fff;
+  --text:#1c2b1f; --text2:#3d5447; --muted:#7a9484;
+  --border:#ddeade; --borderl:#eef4ef;
+  --ssm:0 2px 8px rgba(30,80,50,.07); --smd:0 6px 24px rgba(30,80,50,.11); --slg:0 16px 48px rgba(30,80,50,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(160deg,#e8f7ef 0%,#f5fdf8 40%,#fff9f1 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 24px;text-align:center}
+.hblob{position:absolute;border-radius:50%;pointer-events:none}
+.b1{width:560px;height:560px;background:radial-gradient(circle,rgba(78,190,130,.18) 0%,transparent 70%);top:-180px;left:-180px}
+.b2{width:420px;height:420px;background:radial-gradient(circle,rgba(245,158,90,.15) 0%,transparent 70%);bottom:-120px;right:-120px}
+.b3{width:260px;height:260px;background:radial-gradient(circle,rgba(78,190,130,.1) 0%,transparent 70%);bottom:80px;left:10%}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--border);border-radius:100px;padding:7px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gm);margin-bottom:32px;box-shadow:var(--ssm);position:relative;z-index:1}
+.hbadge .dot{width:8px;height:8px;border-radius:50%;background:var(--gl);animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.6rem,7vw,5.8rem);font-weight:900;line-height:1.06;color:var(--text);max-width:860px;margin-bottom:22px;position:relative;z-index:1}
+.hero h1 em{font-style:italic;color:var(--gm)}
+.hero h1 .acc{color:var(--om)}
+.hsub{font-size:1.1rem;color:var(--text2);max-width:520px;line-height:1.75;margin-bottom:44px;opacity:.85;position:relative;z-index:1}
+.hchips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:60px;position:relative;z-index:1}
+.chip{background:white;border:1.5px solid var(--border);border-radius:100px;padding:9px 18px;font-size:13px;font-weight:600;color:var(--text2);box-shadow:var(--ssm);display:flex;align-items:center;gap:7px}
+.scrl{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);animation:bob 2s ease-in-out infinite;position:relative;z-index:1}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:rgba(255,253,247,.93);backdrop-filter:blur(18px);border-bottom:1.5px solid var(--borderl);box-shadow:0 2px 12px rgba(30,80,50,.06)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nlogo{font-family:'Fraunces',serif;font-size:17px;font-weight:900;color:var(--green);white-space:nowrap;padding:17px 20px 17px 0;margin-right:12px;border-right:1.5px solid var(--borderl);flex-shrink:0}
+
+/* MODE SWITCHER */
+.mode-tabs{display:flex;gap:4px;background:var(--gp);border-radius:10px;padding:4px;margin-right:16px;flex-shrink:0}
+.mtab{padding:7px 16px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--gm);cursor:pointer;transition:all .2s;font-weight:600;white-space:nowrap}
+.mtab.active{background:var(--green);color:white;box-shadow:0 2px 8px rgba(26,107,60,.25)}
+.mtab.biz.active{background:var(--om);box-shadow:0 2px 8px rgba(201,91,26,.25)}
+
+.nav-step{flex-shrink:0;padding:17px 13px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-step:hover{color:var(--gm)}
+.nav-step.active{color:var(--green);border-bottom-color:var(--gl);font-weight:600}
+.nav-step.biz-ns.active{color:var(--om);border-bottom-color:var(--ol)}
+
+/* LAYOUT */
+section{max-width:1200px;margin:0 auto;padding:80px 24px}
+.stag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gm);background:var(--gp);border-radius:6px;padding:4px 12px;margin-bottom:14px}
+.stag.ot{color:var(--orange);background:var(--op)}
+.stitle{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:900;color:var(--text);line-height:1.15;margin-bottom:12px}
+.sdesc{color:var(--muted);font-size:15px;line-height:1.75;max-width:580px;margin-bottom:44px}
+
+/* FLOW STRIP */
+.flow-wrap{margin-bottom:52px}
+.flow-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:white;border:1.5px solid var(--border);border-radius:20px;padding:18px 22px;box-shadow:var(--ssm)}
+.flow-node{cursor:pointer}
+.flow-pill{background:var(--sand);border:1.5px solid var(--border);border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--text2);transition:all .22s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;user-select:none}
+.flow-node:hover .flow-pill,.flow-node.active .flow-pill{background:var(--green);border-color:var(--green);color:white;transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,107,60,.25)}
+.flow-node.on .flow-pill{background:var(--sand);border-color:var(--border);color:var(--text2)}
+.flow-node.on:hover .flow-pill,.flow-node.on.active .flow-pill{background:var(--om);border-color:var(--om);color:white;box-shadow:0 6px 20px rgba(201,91,26,.22)}
+.farr{color:var(--border);font-size:15px;font-weight:700}
+
+/* PANELS */
+.step-panel,.biz-panel{display:none;animation:sUp .38s cubic-bezier(.16,1,.3,1)}
+.step-panel.active,.biz-panel.active{display:block}
+@keyframes sUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* STEP HEADER */
+.shdr{display:flex;align-items:flex-start;gap:18px;margin-bottom:36px}
+.snum{width:56px;height:56px;border-radius:16px;background:linear-gradient(140deg,var(--gl),var(--green));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:white;flex-shrink:0;box-shadow:0 6px 18px rgba(46,157,94,.3)}
+.snum.on{background:linear-gradient(140deg,var(--ol),var(--orange));box-shadow:0 6px 18px rgba(201,91,26,.25)}
+.snum.bl{background:linear-gradient(140deg,var(--bl),var(--blue));box-shadow:0 6px 18px rgba(30,79,163,.25)}
+.shdr-t h2{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.shdr-t p{color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* TWO COL */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+@media(max-width:740px){.tc{grid-template-columns:1fr}}
+
+/* CARD */
+.card{background:white;border:1.5px solid var(--borderl);border-radius:22px;padding:28px;box-shadow:var(--ssm);position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gl),var(--gp));border-radius:22px 22px 0 0}
+.card.oc::after{background:linear-gradient(90deg,var(--ol),var(--op))}
+.card.bc::after{background:linear-gradient(90deg,var(--bl),var(--bp))}
+.ctag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gm);background:var(--gp);border-radius:6px;padding:3px 10px;margin-bottom:14px}
+.card.oc .ctag{color:var(--orange);background:var(--op)}
+.card.bc .ctag{color:var(--blue);background:var(--bp)}
+.card h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:18px}
+
+/* INT FLOW */
+.intf{display:flex;flex-direction:column}
+.intr{display:flex;gap:14px;position:relative}
+.intr:not(:last-child)::after{content:'';position:absolute;left:14px;top:34px;width:1px;height:calc(100% - 8px);background:linear-gradient(to bottom,var(--border),transparent)}
+.inti{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-top:2px;position:relative;z-index:1}
+.inti.u{background:var(--op);border:2px solid var(--ol);color:var(--orange)}
+.inti.s{background:var(--gp);border:2px solid var(--gl);color:var(--green)}
+.inti.b{background:var(--bp);border:2px solid var(--bl);color:var(--blue)}
+.intb{padding-bottom:18px}
+.intw{font-size:9.5px;font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.intw.u{color:var(--om)} .intw.s{color:var(--gm)} .intw.b{color:var(--bm)}
+.intt{font-size:13.5px;color:var(--text2);line-height:1.55}
+
+/* SKETCH */
+.sksc{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.fg{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.fa{font-size:17px;font-weight:700;color:var(--gl)}
+.fa.o{color:var(--ol)} .fa.b{color:var(--bl)}
+
+/* PHONE FRAME */
+.uf{width:148px;background:#f8fffe;border:1.5px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--ssm);flex-shrink:0}
+.uf.biz-frame{background:#f8f9ff;border-color:#c5d4f5}
+.fb{background:var(--gp);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--borderl)}
+.fb.ob{background:var(--op);border-color:#fddcbb}
+.fb.bb{background:var(--bp);border-color:#c5d4f5}
+.fds{display:flex;gap:4px}
+.fds span{width:5px;height:5px;border-radius:50%}
+.fds span:nth-child(1){background:#f87171}
+.fds span:nth-child(2){background:#fbbf24}
+.fds span:nth-child(3){background:#4ade80}
+.fbd{padding:11px}
+
+/* sketch els */
+.se{border-radius:7px;margin-bottom:7px;border:1.5px solid var(--borderl);background:var(--sand)}
+.se.srch{display:flex;align-items:center;gap:6px;padding:7px 10px}
+.se.srch .si{width:9px;height:9px;border:1.5px solid var(--muted);border-radius:50%;flex-shrink:0}
+.se.srch .st{height:5px;background:var(--border);border-radius:3px;flex:1}
+.se.prod{display:flex;gap:8px;align-items:center;padding:8px;background:white}
+.se.prod .pt{width:28px;height:28px;border-radius:6px;background:var(--gp);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.se.prod .pi{flex:1}
+.se.prod .pn{height:5px;background:var(--border);border-radius:2px;margin-bottom:4px}
+.se.prod .pp{height:5px;background:rgba(46,157,94,.3);border-radius:2px;width:55%}
+.se.ib{height:42px;display:flex;align-items:center;justify-content:center;background:var(--sand);position:relative;overflow:hidden}
+.se.ib::before,.se.ib::after{content:'';position:absolute;background:var(--border);top:50%;left:50%}
+.se.ib::before{width:60%;height:1.5px;transform:translate(-50%,-50%) rotate(35deg)}
+.se.ib::after{width:60%;height:1.5px;transform:translate(-50%,-50%) rotate(-35deg)}
+.se.bg{background:var(--green);border-color:var(--green);color:white;padding:9px;text-align:center;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.se.bo{background:var(--om);border-color:var(--om);color:white;padding:9px;text-align:center;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.se.bb2{background:var(--blue);border-color:var(--blue);color:white;padding:9px;text-align:center;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.se.inp{padding:7px 10px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--muted);background:white}
+.se.inp.ok{border-color:var(--gl);color:var(--green);background:var(--gp)}
+.se.inp.err{border-color:#f87171;color:#dc2626;background:#fff5f5}
+.se.mok{padding:8px 10px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--green);background:var(--gp);border-color:var(--gl);display:flex;align-items:center;justify-content:center;gap:5px}
+.se.merr{padding:8px 10px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:#dc2626;background:#fff5f5;border-color:#f87171;display:flex;align-items:center;justify-content:center;gap:5px}
+.se.spw{padding:8px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--gm);background:var(--gp);border-color:var(--gl)}
+.se.cr{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--gp);border-color:var(--gl)}
+.se.imgup{height:38px;background:var(--bp);border:1.5px dashed var(--bl);border-radius:7px;margin-bottom:7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--bm)}
+.se.biz-card{background:var(--bp);border-color:var(--bl);padding:7px 10px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--bm)}
+.se.warn{background:#fffbeb;border-color:#fcd34d;padding:7px 10px;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:#92400e;display:flex;align-items:center;gap:5px}
+
+.spin{width:11px;height:11px;border:2px solid var(--border);border-top-color:var(--gm);border-radius:50%;animation:sp .75s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cbw{display:flex;align-items:center;gap:5px}
+.bn{background:var(--green);color:white;font-size:7px;font-family:'JetBrains Mono',monospace;font-weight:600;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bn.ob{background:var(--om)}
+.dtag{font-size:8.5px;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--orange);background:var(--op);border-radius:5px;padding:1px 5px}
+
+.cap{text-align:center;margin-top:8px}
+.ctg2{display:inline-block;background:var(--gp);color:var(--gm);font-family:'JetBrains Mono',monospace;font-size:7.5px;padding:2px 8px;border-radius:5px;margin-bottom:3px;font-weight:600}
+.ctg2.ot{background:var(--op);color:var(--orange)}
+.ctg2.bt{background:var(--bp);color:var(--blue)}
+.cap p{font-size:9.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+/* OVERVIEW */
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:48px}
+.ovc{background:white;border:1.5px solid var(--borderl);border-radius:18px;padding:22px 20px;box-shadow:var(--ssm);transition:transform .2s,box-shadow .2s}
+.ovc:hover{transform:translateY(-3px);box-shadow:var(--smd)}
+.ovi{font-size:26px;margin-bottom:10px} .ovt{font-weight:700;font-size:14px;color:var(--text);margin-bottom:6px} .ovd{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* DUAL FLOW */
+.dual-flows{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px}
+@media(max-width:700px){.dual-flows{grid-template-columns:1fr}}
+.df-box{border-radius:16px;padding:18px 20px;border:1.5px solid}
+.df-box.cust{background:var(--gw);border-color:var(--border)}
+.df-box.biz{background:#f5f8ff;border-color:#c5d4f5}
+.df-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.df-label.cust{color:var(--gm)} .df-label.biz{color:var(--bm)}
+.df-nodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dfn{font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:white;border:1.5px solid}
+.dfn.cg{color:var(--green);border-color:var(--gl)}
+.dfn.co{color:var(--orange);border-color:var(--ol)}
+.dfn.cb{color:var(--blue);border-color:var(--bl)}
+.dfn.cbk{color:var(--bm);border-color:var(--bl)}
+.dfc{color:var(--border);font-size:13px}
+
+/* TABLE */
+.ct{width:100%;border-collapse:separate;border-spacing:0;margin-top:48px;border-radius:16px;overflow:hidden;border:1.5px solid var(--borderl);box-shadow:var(--ssm)}
+.ct th{background:var(--gp);padding:14px 20px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);border-bottom:1.5px solid var(--border)}
+.ct td{padding:14px 20px;font-size:13.5px;color:var(--text2);border-bottom:1px solid var(--borderl);background:white}
+.ct tbody tr:last-child td{border-bottom:none}
+.ct tbody tr:nth-child(even) td{background:var(--cream)}
+.ct td:first-child{font-weight:700;color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:white;border:1.5px solid var(--border);border-left:4px solid var(--gl);border-radius:14px;padding:13px 18px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--text);box-shadow:var(--slg);transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);z-index:999;pointer-events:none;max-width:280px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.biz-toast{border-left-color:var(--ol)}
+
+/* SECTION DIVIDER */
+.sec-div{border:none;border-top:2px dashed var(--border);margin:0 0 80px}
+
+/* BIZ SECTION HEADER */
+.biz-section-hdr{background:linear-gradient(135deg,#f0f5ff,#fff5f0);border:1.5px solid #c5d4f5;border-radius:20px;padding:32px;margin-bottom:48px;display:flex;align-items:center;gap:20px}
+.biz-icon-big{font-size:48px;flex-shrink:0}
+.biz-hdr-text h2{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--text);margin-bottom:8px}
+.biz-hdr-text p{color:var(--muted);font-size:15px;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--gw);border-top:1.5px solid var(--border);text-align:center;padding:52px 24px}
+footer .flogo{font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:var(--green);margin-bottom:10px}
+footer p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* PARTICLES */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;animation:fup linear infinite;opacity:0;user-select:none}
+@keyframes fup{0%{transform:translateY(110vh) rotate(0deg);opacity:0}8%{opacity:.22}90%{opacity:.18}100%{transform:translateY(-60px) rotate(540deg);opacity:0}}
+
+/* DECISION BADGE */
+.decision{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.decision.yes{background:#d1fae5;color:#065f46}
+.decision.no{background:#fee2e2;color:#991b1b}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"><span style="font-size:17px">🌿</span><span id="tmsg">Step loaded</span></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="particles" id="ptc"></div>
+  <div class="hblob b1"></div><div class="hblob b2"></div><div class="hblob b3"></div>
+  <div class="hbadge"><div class="dot"></div>Assignment #9 — Interaction Design & UI Sketch</div>
+  <h1><em>Smart Food Waste</em><br>Reduction <span class="acc">Platform</span></h1>
+  <p class="hsub">Connecting businesses with customers to save food, save money & build a better future through thoughtful interaction design.</p>
+  <div class="hchips">
+    <div class="chip"><span>🔔</span>Notifications</div>
+    <div class="chip"><span>🏷️</span>Real-Time Discounts</div>
+    <div class="chip"><span>⭐</span>Loyalty & Rewards</div>
+    <div class="chip"><span>📦</span>Inventory Tracking</div>
+  </div>
+  <div class="scrl"><span>↓</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px">SCROLL TO EXPLORE</span></div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <div class="nlogo">🌿 FoodSave</div>
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <div class="mtab active" id="tab-cust" onclick="setMode('cust')">👤 Customer</div>
+      <div class="mtab biz" id="tab-biz" onclick="setMode('biz')">🏪 Business</div>
+    </div>
+    <!-- Customer nav -->
+    <div id="nav-cust" style="display:flex">
+      <div class="nav-step active" data-step="ov" onclick="go('ov')">Overview</div>
+      <div class="nav-step" data-step="la" onclick="go('la')">A — Login</div>
+      <div class="nav-step" data-step="lb" onclick="go('lb')">B — Browse</div>
+      <div class="nav-step" data-step="lc" onclick="go('lc')">C — Select</div>
+      <div class="nav-step" data-step="ld" onclick="go('ld')">D — Cart</div>
+      <div class="nav-step" data-step="le" onclick="go('le')">E — Checkout</div>
+      <div class="nav-step" data-step="lf" onclick="go('lf')">F — Payment</div>
+      <div class="nav-step" data-step="lg" onclick="go('lg')">G — Confirm</div>
+    </div>
+    <!-- Biz nav -->
+    <div id="nav-biz" style="display:none">
+      <div class="nav-step biz-ns active" data-bstep="bov" onclick="goBiz('bov')">Overview</div>
+      <div class="nav-step biz-ns" data-bstep="b1" onclick="goBiz('b1')">1 — Login</div>
+      <div class="nav-step biz-ns" data-bstep="b2" onclick="goBiz('b2')">2 — Upload</div>
+      <div class="nav-step biz-ns" data-bstep="b3" onclick="goBiz('b3')">3 — Discount</div>
+      <div class="nav-step biz-ns" data-bstep="b4" onclick="goBiz('b4')">4 — Publish</div>
+      <div class="nav-step biz-ns" data-bstep="b5" onclick="goBiz('b5')">5 — Order?</div>
+      <div class="nav-step biz-ns" data-bstep="b6" onclick="goBiz('b6')">6 — Prepare</div>
+      <div class="nav-step biz-ns" data-bstep="b7" onclick="goBiz('b7')">7 — Confirm</div>
+      <div class="nav-step biz-ns" data-bstep="b8" onclick="goBiz('b8')">8 — Inventory</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CUSTOMER SECTION
+═══════════════════════════════════════ -->
+<section id="cust-sec">
+  <div class="stag">1) Flow Chart — B1 Customer</div>
+  <h2 class="stitle">Customer Journey A → G</h2>
+  <p class="sdesc">Full user flow for a customer buying discounted food. Click any step to explore its interaction design and UI sketch.</p>
+
+  <!-- CUSTOMER FLOW STRIP -->
+  <div class="flow-wrap">
+    <div class="flow-strip" id="cfs">
+      <div class="flow-node active" data-step="ov" onclick="go('ov')"><div class="flow-pill">🏠 Start</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-step="la" onclick="go('la')"><div class="flow-pill">A — Login</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-step="lb" onclick="go('lb')"><div class="flow-pill">B — Browse</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-step="lc" onclick="go('lc')"><div class="flow-pill">C — Select</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node on" data-step="ld" onclick="go('ld')"><div class="flow-pill">D — Add to Cart</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-step="le" onclick="go('le')"><div class="flow-pill">E — Checkout</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node on" data-step="lf" onclick="go('lf')"><div class="flow-pill">F — Payment</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-step="lg" onclick="go('lg')"><div class="flow-pill">G — Confirm 🎉</div></div>
+    </div>
+  </div>
+
+  <!-- ov -->
+  <div class="step-panel active" id="p-ov">
+    <div class="ovgrid">
+      <div class="ovc"><div class="ovi">🔔</div><div class="ovt">Notifications</div><div class="ovd">Stay updated on nearby food deals in real time</div></div>
+      <div class="ovc"><div class="ovi">🏷️</div><div class="ovt">Real-Time Discounts</div><div class="ovd">Businesses offer unsold food at lower prices</div></div>
+      <div class="ovc"><div class="ovi">⭐</div><div class="ovt">Loyalty & Rewards</div><div class="ovd">Earn points and unlock exclusive benefits</div></div>
+      <div class="ovc"><div class="ovi">📦</div><div class="ovt">Inventory Tracking</div><div class="ovd">Reduce waste & manage stock smartly</div></div>
+    </div>
+    <div class="dual-flows">
+      <div class="df-box cust">
+        <div class="df-label cust">👤 B1 Customer Flow</div>
+        <div class="df-nodes">
+          <div class="dfn cg">A Login</div><div class="dfc">→</div>
+          <div class="dfn cg">B Browse</div><div class="dfc">→</div>
+          <div class="dfn cg">C Select</div><div class="dfc">→</div>
+          <div class="dfn co">D Cart</div><div class="dfc">→</div>
+          <div class="dfn cg">E Checkout</div><div class="dfc">→</div>
+          <div class="dfn co">F Payment</div><div class="dfc">→</div>
+          <div class="dfn cg">G Confirm</div>
+        </div>
+      </div>
+      <div class="df-box biz">
+        <div class="df-label biz">🏪 B2 Business Flow</div>
+        <div class="df-nodes">
+          <div class="dfn cb">1 Login</div><div class="dfc">→</div>
+          <div class="dfn cb">2 Upload</div><div class="dfc">→</div>
+          <div class="dfn cb">3 Discount</div><div class="dfc">→</div>
+          <div class="dfn cbk">4 Publish</div><div class="dfc">→</div>
+          <div class="dfn cbk">5 Order?</div><div class="dfc">→</div>
+          <div class="dfn cb">6 Prepare</div><div class="dfc">→</div>
+          <div class="dfn cb">7 Confirm</div><div class="dfc">→</div>
+          <div class="dfn cb">8 Inventory</div>
+        </div>
+      </div>
+    </div>
+    <table class="ct">
+      <thead><tr><th>Subject</th><th>Focus</th><th>This Assignment</th></tr></thead>
+      <tbody>
+        <tr><td>Flow Chart</td><td>Process steps (A → G / 1 → 8)</td><td>✅ Both customer & business flows</td></tr>
+        <tr><td>Interaction Design</td><td>Behavior — User + System</td><td>✅ Each step detailed</td></tr>
+        <tr><td>UI Sketch</td><td>Low-fidelity visual layout</td><td>✅ Wireframes per step</td></tr>
+        <tr><td>UX Design</td><td>Overall experience</td><td>✅ Loyalty & feedback loops</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- A -->
+  <div class="step-panel" id="p-la">
+    <div class="shdr"><div class="snum">A</div><div class="shdr-t"><h2>Login / Sign Up</h2><p>User opens the app and authenticates to continue</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Authentication</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Opens the app → sees Login / Sign Up screen</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Enters email and password or creates a new account</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Validates credentials → shows loading spinner</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">If valid → redirects to Browse Offers (Step B)</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">If invalid → shows error "Incorrect credentials"</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch — 3 States</div><h3>Login Flow</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">FoodSave</span></div>
+            <div class="fbd"><div style="text-align:center;font-size:14px;margin-bottom:8px">🌿</div><div style="text-align:center;font-size:8.5px;font-weight:700;color:var(--text);margin-bottom:8px">Welcome Back</div><div class="se inp">✉ email@mail.com</div><div class="se inp">🔒 ••••••••</div><div class="se bg">LOGIN →</div></div></div>
+            <div class="cap"><div class="ctg2">① Input</div><p>Enter credentials</p></div>
+          </div></div>
+          <div class="fa">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div></div><div class="fbd"><div class="se spw"><div class="spin"></div>Checking...</div><div style="height:30px"></div></div></div>
+            <div class="cap"><div class="ctg2">② Validate</div><p>System checks</p></div>
+          </div></div>
+          <div class="fa">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">✓ In</span></div><div class="fbd"><div class="se mok">✅ Logged in!</div><div style="height:4px"></div><div class="se cr"><span style="font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--gm)">Browse Offers</span><span>→</span></div></div></div>
+            <div class="cap"><div class="ctg2">③ Success</div><p>Welcome screen</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="step-panel" id="p-lb">
+    <div class="shdr"><div class="snum">B</div><div class="shdr-t"><h2>Browse Nearby Offers</h2><p>User sees real-time discounted food from nearby businesses</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Discover Discounted Food</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Loads home screen → fetches nearby offers using location</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Displays food cards with photo, price, discount %, pickup time</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Scrolls through the list, uses category and location filters</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Taps a food item → moves to Select Food (Step C)</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch</div><h3>Browse Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><div class="cbw"><span style="font-size:12px">🛒</span><div class="bn">0</div></div></div>
+            <div class="fbd"><div class="se srch"><div class="si"></div><div class="st"></div></div><div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:5px">NEARBY OFFERS</div><div class="se prod"><div class="pt">🥪</div><div class="pi"><div class="pn"></div><div class="pp"></div></div><div class="dtag">-40%</div></div><div class="se prod"><div class="pt">🍱</div><div class="pi"><div class="pn"></div><div class="pp"></div></div><div class="dtag">-30%</div></div><div class="se prod"><div class="pt">🥐</div><div class="pi"><div class="pn"></div><div class="pp"></div></div><div class="dtag">-50%</div></div></div></div>
+            <div class="cap"><div class="ctg2 ot">① Feed</div><p>Offers loaded</p></div>
+          </div></div>
+          <div class="fa o">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb ob"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--orange);font-family:'JetBrains Mono',monospace">🔔 New!</span></div>
+            <div class="fbd"><div class="se mok" style="margin-bottom:7px;font-size:8px">📍 3 offers near you</div><div class="se prod" style="border-color:var(--gl);background:var(--gp)"><div class="pt">🥗</div><div class="pi"><div class="pn" style="background:var(--gl)"></div><div class="pp"></div></div><span style="font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:700">TAP</span></div></div></div>
+            <div class="cap"><div class="ctg2 ot">② Select</div><p>Tap to view</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="step-panel" id="p-lc">
+    <div class="shdr"><div class="snum">C</div><div class="shdr-t"><h2>Select Food Item</h2><p>User views full product details and decides to purchase</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Product Detail View</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Taps a food card from the Browse screen</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Opens product detail — shows photo, name, original price, discounted price, pickup time</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Reviews item, adjusts quantity, taps "Add to Cart"</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Proceeds to Add to Cart step (D)</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch</div><h3>Item Detail Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">← Back</span></div>
+            <div class="fbd"><div class="se ib"></div><div style="font-size:10px;font-weight:700;color:var(--text);margin:7px 0 3px">Fresh Sandwich 🥪</div><div style="display:flex;gap:7px;align-items:center;margin-bottom:6px"><span style="font-size:8.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;text-decoration:line-through">$8.00</span><span style="font-size:11px;color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:700">$4.80</span><div class="dtag">-40%</div></div><div style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px">⏱ Pickup: 5–7 PM</div><div class="se bg">ADD TO CART →</div></div></div>
+            <div class="cap"><div class="ctg2 ot">① Detail</div><p>Full product info</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div class="step-panel" id="p-ld">
+    <div class="shdr"><div class="snum on">D</div><div class="shdr-t"><h2>Add to Cart</h2><p>System confirms the item and updates the cart badge</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow — "Add to Cart"</div><h3>Cart Interaction</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Taps "Add to Cart" on the product detail screen</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Adds item → button changes to "✓ Added"</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Cart icon badge updates: 0 → 1</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Toast notification: "Added successfully ✅"</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Reviews selection → proceeds to Checkout (Step E)</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch — 3 States</div><h3>Add to Cart Flow</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><div class="cbw"><span style="font-size:12px">🛒</span><div class="bn">0</div></div></div><div class="fbd"><div class="se ib"></div><div style="font-size:9px;font-weight:600;color:var(--text);margin:6px 0 4px">Product — $4.80</div><div class="se bo">🛒 ADD TO CART</div></div></div>
+            <div class="cap"><div class="ctg2 ot">① Click</div><p>Cart = 0</p></div>
+          </div></div>
+          <div class="fa o">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><div class="cbw"><span style="font-size:12px">🛒</span><div class="bn ob">1</div></div></div><div class="fbd"><div class="se ib"></div><div style="font-size:9px;font-weight:600;color:var(--text);margin:6px 0 4px">Product — $4.80</div><div class="se bg">✓ ADDED</div></div></div>
+            <div class="cap"><div class="ctg2 ot">② Update</div><p>Badge 0 → 1</p></div>
+          </div></div>
+          <div class="fa o">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><div class="cbw"><span style="font-size:12px">🛒</span><div class="bn ob">1</div></div></div><div class="fbd"><div class="se mok">✅ Added successfully!</div><div style="height:4px"></div><div class="se cr"><span style="font-size:8px;font-family:'JetBrains Mono',monospace;color:var(--gm)">Go to Cart</span><span style="color:var(--green)">→</span></div></div></div>
+            <div class="cap"><div class="ctg2 ot">③ Feedback</div><p>Toast message</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="step-panel" id="p-le">
+    <div class="shdr"><div class="snum">E</div><div class="shdr-t"><h2>Checkout</h2><p>User reviews cart, confirms items, selects payment method</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Cart Review & Checkout</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Opens cart → sees list of selected food items with prices</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Reviews items, removes or adjusts quantity if needed</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Selects payment method (card / digital wallet)</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Shows total with discount applied → user taps "Checkout"</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch</div><h3>Checkout Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb ob"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">My Cart (1)</span></div>
+            <div class="fbd"><div class="se prod"><div class="pt">🥪</div><div class="pi"><div class="pn"></div><div class="pp"></div></div><span style="font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:700">$4.80</span></div><div style="border-top:1px solid var(--borderl);margin:8px 0;padding-top:8px;display:flex;justify-content:space-between;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--muted)"><span>TOTAL</span><span style="color:var(--green);font-weight:700">$4.80</span></div><div class="se inp">💳 Choose payment</div><div class="se bo">CHECKOUT →</div></div></div>
+            <div class="cap"><div class="ctg2 ot">① Review</div><p>Cart summary</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F -->
+  <div class="step-panel" id="p-lf">
+    <div class="shdr"><div class="snum on">F</div><div class="shdr-t"><h2>Payment</h2><p>User enters card details — system validates and processes</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow — "Payment"</div><h3>Payment Processing</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Enters card number, expiry, and CVV</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Taps "Pay $4.80"</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Validates card → if error → shows "Invalid card number" in red</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">If valid → shows "Processing…" spinner</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Payment confirmed → moves to Confirmation (Step G)</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch — 3 States</div><h3>Payment Flow</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb ob"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">Payment</span></div><div class="fbd"><div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:3px">CARD NUMBER</div><div class="se inp">•••• •••• •••• ••••</div><div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:3px">EXPIRY</div><div class="se inp">MM / YY</div><div class="se bo">PAY $4.80</div></div></div>
+            <div class="cap"><div class="ctg2 ot">① Input</div><p>Enter card info</p></div>
+          </div></div>
+          <div class="fa o">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb ob"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">Payment</span></div><div class="fbd"><div class="se inp err">•••• •••• 112 24</div><div class="se merr" style="font-size:7.5px">⚠ Invalid card</div><div class="se bo" style="opacity:.45">PAY $4.80</div></div></div>
+            <div class="cap"><div class="ctg2 ot">② Error</div><p>Show error msg</p></div>
+          </div></div>
+          <div class="fa o">→</div>
+          <div class="fg"><div>
+            <div class="uf"><div class="fb ob"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace">Payment</span></div><div class="fbd"><div class="se inp ok">•••• •••• 4321</div><div class="se inp ok">12 / 27</div><div class="se spw"><div class="spin"></div>Processing...</div></div></div>
+            <div class="cap"><div class="ctg2">③ Valid</div><p>Proceed payment</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G -->
+  <div class="step-panel" id="p-lg">
+    <div class="shdr"><div class="snum">G</div><div class="shdr-t"><h2>Confirm & Pickup</h2><p>Order confirmed — user gets pickup details and earns loyalty points</p></div></div>
+    <div class="tc">
+      <div class="card">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Order Confirmation</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Payment confirmed → "Order Placed Successfully" screen</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Displays pickup time, location, and order ID</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Awards loyalty points: +48 pts ⭐</div></div></div>
+          <div class="intr"><div class="inti u">U</div><div class="intb"><div class="intw u">User</div><div class="intt">Goes to business → collects meal → food waste reduced 🌿</div></div></div>
+        </div>
+      </div>
+      <div class="card oc">
+        <div class="ctag">3) UI Sketch</div><h3>Confirmation Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf"><div class="fb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">✅ Done!</span></div>
+            <div class="fbd"><div style="text-align:center;font-size:20px;margin-bottom:6px">🎉</div><div class="se mok" style="margin-bottom:6px">Order #4821 Placed!</div><div style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:6px;line-height:1.7">⏱ Pickup: 5–7 PM<br>📍 Green Café, Block 3</div><div class="se warn" style="margin-bottom:7px">⭐ +48 Points earned!</div><div class="se bg" style="font-size:8px">BROWSE MORE →</div></div></div>
+            <div class="cap"><div class="ctg2">① Done</div><p>Enjoy & reduce waste 🌿</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sec-div">
+
+<!-- ═══════════════════════════════════════
+     BUSINESS SECTION
+═══════════════════════════════════════ -->
+<section id="biz-sec" style="display:none">
+  <div class="biz-section-hdr">
+    <div class="biz-icon-big">🏪</div>
+    <div class="biz-hdr-text">
+      <h2>B2 — Business Flow</h2>
+      <p>The complete journey for a business listing unsold food, receiving orders, preparing delivery, and updating inventory to reduce waste.</p>
+    </div>
+  </div>
+
+  <div class="stag ot">1) Flow Chart — B2 Business</div>
+  <h2 class="stitle">Business Journey 1 → 8</h2>
+  <p class="sdesc">From uploading food to confirming pickup. Click any step to explore its interaction design and UI sketch.</p>
+
+  <!-- BUSINESS FLOW STRIP -->
+  <div class="flow-wrap">
+    <div class="flow-strip" id="bfs" style="border-color:#c5d4f5;background:#f8f9ff">
+      <div class="flow-node on active" data-bstep="bov" onclick="goBiz('bov')"><div class="flow-pill">🏠 Start</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b1" onclick="goBiz('b1')"><div class="flow-pill">1 — Login</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b2" onclick="goBiz('b2')"><div class="flow-pill">2 — Upload Food</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b3" onclick="goBiz('b3')"><div class="flow-pill">3 — Set Discount</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b4" onclick="goBiz('b4')"><div class="flow-pill">4 — Publish Offer</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node on" data-bstep="b5" onclick="goBiz('b5')"><div class="flow-pill">5 — Order Received?</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b6" onclick="goBiz('b6')"><div class="flow-pill">6 — Prepare</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b7" onclick="goBiz('b7')"><div class="flow-pill">7 — Confirm Pickup</div></div>
+      <div class="farr">→</div>
+      <div class="flow-node" data-bstep="b8" onclick="goBiz('b8')"><div class="flow-pill">8 — Update Inventory ✅</div></div>
+    </div>
+  </div>
+
+  <!-- BOV -->
+  <div class="biz-panel active" id="p-bov">
+    <div class="ovgrid">
+      <div class="ovc"><div class="ovi">📸</div><div class="ovt">Upload Unsold Food</div><div class="ovd">Add photos, quantity and pickup time to list food</div></div>
+      <div class="ovc"><div class="ovi">💲</div><div class="ovt">Set Discount Price</div><div class="ovd">Choose a smart discount to attract nearby customers</div></div>
+      <div class="ovc"><div class="ovi">📢</div><div class="ovt">Publish Offer</div><div class="ovd">Make your listing live for nearby customers instantly</div></div>
+      <div class="ovc"><div class="ovi">📦</div><div class="ovt">Update Inventory</div><div class="ovd">Stock reduces automatically after each confirmed order</div></div>
+    </div>
+    <div class="df-box biz" style="margin-bottom:0">
+      <div class="df-label biz">🏪 Full Business Flow</div>
+      <div class="df-nodes">
+        <div class="dfn cb">1 Login</div><div class="dfc">→</div>
+        <div class="dfn cb">2 Upload</div><div class="dfc">→</div>
+        <div class="dfn cb">3 Discount</div><div class="dfc">→</div>
+        <div class="dfn cbk">4 Publish</div><div class="dfc">→</div>
+        <div class="dfn cbk">5 Order?</div>
+        <span style="font-size:12px;color:var(--muted);margin:0 4px">(Yes→)</span>
+        <div class="dfn cb">6 Prepare</div><div class="dfc">→</div>
+        <div class="dfn cb">7 Confirm</div><div class="dfc">→</div>
+        <div class="dfn cb">8 Inventory</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B1 Login -->
+  <div class="biz-panel" id="p-b1">
+    <div class="shdr"><div class="snum bl">1</div><div class="shdr-t"><h2>Business Login / Sign Up</h2><p>Business owner opens the app and authenticates their store account</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Business Authentication</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Opens the app → selects "Business" user type</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Enters store email and password</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Validates credentials → shows loading spinner</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">If valid → opens Business Dashboard</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch — 2 States</div><h3>Business Login</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">🏪 Biz</span></div>
+            <div class="fbd"><div style="text-align:center;font-size:14px;margin-bottom:6px">🏪</div><div style="text-align:center;font-size:8px;font-weight:700;color:var(--text);margin-bottom:8px">Business Portal</div><div class="se inp">✉ store@mail.com</div><div class="se inp">🔒 ••••••••</div><div class="se bb2">LOGIN →</div></div></div>
+            <div class="cap"><div class="ctg2 bt">① Input</div><p>Store credentials</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">✓ In</span></div>
+            <div class="fbd"><div class="se biz-card">🏪 Green Café<br><span style="color:var(--bm);font-size:7.5px">Dashboard →</span></div><div style="height:12px"></div><div class="se bb2" style="font-size:8px">UPLOAD FOOD +</div></div></div>
+            <div class="cap"><div class="ctg2 bt">② Dashboard</div><p>Store panel</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2 Upload -->
+  <div class="biz-panel" id="p-b2">
+    <div class="shdr"><div class="snum bl">2</div><div class="shdr-t"><h2>Upload Unsold Food</h2><p>Business adds photos, quantity, and pickup time for unsold food items</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Food Listing Creation</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Taps "+ Upload Unsold Food" from the dashboard</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Uploads photo(s) of the food item</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Enters food name, description, quantity available</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Sets pickup time window (e.g. 5–7 PM)</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Saves draft listing → moves to Set Discount (Step 3)</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Upload Food Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Upload</span></div>
+            <div class="fbd">
+              <div class="se imgup">📷 + Add Photo</div>
+              <div class="se inp" style="background:white;border-color:var(--borderl);color:var(--muted)">Food name...</div>
+              <div class="se inp" style="background:white;border-color:var(--borderl);color:var(--muted)">Qty: 5 portions</div>
+              <div class="se inp" style="background:white;border-color:var(--borderl);color:var(--muted)">⏱ 5:00–7:00 PM</div>
+              <div class="se bb2">NEXT: DISCOUNT →</div>
+            </div></div>
+            <div class="cap"><div class="ctg2 bt">① Upload</div><p>Add food details</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">✓ Saved</span></div>
+            <div class="fbd">
+              <div class="se ib" style="background:var(--bp);border-color:var(--bl)"><span style="font-size:10px">🥗</span></div>
+              <div class="se biz-card">Fresh Salad<br><span style="font-size:7.5px;color:var(--muted)">Qty: 5 · 5–7 PM</span></div>
+              <div class="se mok" style="font-size:8px">✅ Draft saved</div>
+            </div></div>
+            <div class="cap"><div class="ctg2 bt">② Preview</div><p>Listing saved</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B3 Discount -->
+  <div class="biz-panel" id="p-b3">
+    <div class="shdr"><div class="snum bl">3</div><div class="shdr-t"><h2>Set Discount Price</h2><p>Business chooses a smart discount to attract nearby customers</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Pricing Interaction</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Enters original price of the food item</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Suggests discount tiers: 20%, 30%, 40%, 50%</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Selects or types a custom discount percentage</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Calculates and shows final discounted price in real time</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Confirms → proceeds to Publish Offer (Step 4)</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Discount Setting Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Pricing</span></div>
+            <div class="fbd">
+              <div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:3px">ORIGINAL PRICE</div>
+              <div class="se inp" style="background:white">$10.00</div>
+              <div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:5px">DISCOUNT</div>
+              <div style="display:flex;gap:4px;margin-bottom:7px;flex-wrap:wrap">
+                <div style="background:var(--bp);border:1px solid var(--bl);border-radius:5px;padding:3px 6px;font-size:8px;font-family:'JetBrains Mono',monospace;color:var(--blue)">20%</div>
+                <div style="background:var(--blue);border:1px solid var(--blue);border-radius:5px;padding:3px 6px;font-size:8px;font-family:'JetBrains Mono',monospace;color:white">40%</div>
+                <div style="background:var(--bp);border:1px solid var(--bl);border-radius:5px;padding:3px 6px;font-size:8px;font-family:'JetBrains Mono',monospace;color:var(--blue)">50%</div>
+              </div>
+              <div class="se biz-card">Final price: <b style="color:var(--green)">$6.00</b></div>
+              <div class="se bb2">CONFIRM →</div>
+            </div></div>
+            <div class="cap"><div class="ctg2 bt">① Set</div><p>Choose discount</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B4 Publish -->
+  <div class="biz-panel" id="p-b4">
+    <div class="shdr"><div class="snum bl">4</div><div class="shdr-t"><h2>Publish Offer</h2><p>Business makes the listing live for nearby customers to see</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Going Live</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Reviews the complete listing — photo, price, discount, time</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Taps "Publish Offer"</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Listing goes live → appears in nearby customers' Browse feed</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Sends push notifications to nearby users</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Dashboard shows listing as "LIVE" with view counter</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Publish Flow</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Review</span></div>
+            <div class="fbd"><div class="se ib" style="background:var(--bp);border-color:var(--bl)"><span style="font-size:10px">🥗</span></div><div class="se biz-card">Fresh Salad · $6.00<br><span style="font-size:7.5px;color:var(--muted)">-40% · 5–7 PM · Qty: 5</span></div><div class="se bb2">📢 PUBLISH OFFER</div></div></div>
+            <div class="cap"><div class="ctg2 bt">① Review</div><p>Final check</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">● LIVE</span></div>
+            <div class="fbd"><div class="se mok" style="margin-bottom:6px">✅ Offer is live!</div><div class="se biz-card">👁 12 views<br><span style="font-size:7.5px;color:var(--muted)">🔔 Notified nearby users</span></div></div></div>
+            <div class="cap"><div class="ctg2 bt">② Live</div><p>Visible to customers</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B5 Order Received -->
+  <div class="biz-panel" id="p-b5">
+    <div class="shdr"><div class="snum on">5</div><div class="shdr-t"><h2>Order Received?</h2><p>Decision point — system checks if a customer placed an order</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Decision: Order Received?</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Monitors listing for incoming customer orders in real time</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt"><span class="decision yes">YES →</span> Customer placed order → notifies business immediately with alert + sound</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt"><span class="decision no">NO →</span> No order yet → business can adjust price or keep listing active</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">If no orders → can lower price further to attract customers</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch — 2 Outcomes</div><h3>Order Decision Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">🔔 Order!</span></div>
+            <div class="fbd"><div class="se mok" style="margin-bottom:6px">✅ New Order #2031!</div><div class="se biz-card">Fresh Salad · 1x<br><span style="font-size:7.5px;color:var(--muted)">Customer: Alex K.</span></div><div class="se bb2" style="font-size:8px">PREPARE NOW →</div></div></div>
+            <div class="cap"><div class="ctg2">✅ Yes</div><p>Order received</p></div>
+          </div></div>
+          <div style="color:var(--muted);font-size:13px;font-weight:700;align-self:center">OR</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--orange);font-family:'JetBrains Mono',monospace">Waiting...</span></div>
+            <div class="fbd"><div class="se warn" style="margin-bottom:6px">⏳ No orders yet</div><div class="se inp" style="background:white">New price: $5.00</div><div class="se bo" style="font-size:8px">ADJUST PRICE</div></div></div>
+            <div class="cap"><div class="ctg2 ot">❌ No</div><p>Adjust & wait</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B6 Prepare -->
+  <div class="biz-panel" id="p-b6">
+    <div class="shdr"><div class="snum bl">6</div><div class="shdr-t"><h2>Prepare Delivery</h2><p>Business packs the food and gets it ready for pickup or delivery</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Order Preparation</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Sees order details — item, quantity, customer name</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Packs food and labels it with order ID</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Taps "Ready for Pickup" when preparation is complete</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Notifies customer that order is ready → moves to Confirm (Step 7)</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Preparation Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Prepare</span></div>
+            <div class="fbd"><div class="se biz-card">📋 Order #2031<br>Fresh Salad · 1x<br><span style="font-size:7.5px;color:var(--muted)">Customer: Alex K.</span></div><div style="font-size:8px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin:4px 0">Pack & label food:</div><div class="se inp" style="background:white;border-style:dashed">☐ Pack in box</div><div class="se bb2" style="font-size:8px">✅ READY FOR PICKUP</div></div></div>
+            <div class="cap"><div class="ctg2 bt">① Pack</div><p>Prepare order</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">Notified</span></div>
+            <div class="fbd"><div class="se mok">✅ Customer notified!</div><div style="height:4px"></div><div class="se biz-card">🔔 "Your order is ready<br>for pickup"</div></div></div>
+            <div class="cap"><div class="ctg2 bt">② Notify</div><p>Customer alerted</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B7 Confirm -->
+  <div class="biz-panel" id="p-b7">
+    <div class="shdr"><div class="snum bl">7</div><div class="shdr-t"><h2>Confirm Pickup / Completed</h2><p>Business confirms the customer has collected the food</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Pickup Confirmation</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Customer arrives and picks up the food</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Taps "Confirm Pickup / Completed" in the app</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Updates order status to "Completed"</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Notifies customer with order completion confirmation</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Moves to Inventory Update (Step 8)</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Confirm Pickup Screen</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Pickup</span></div>
+            <div class="fbd"><div class="se biz-card">Order #2031<br><span style="font-size:7.5px;color:var(--gm)">● Ready for pickup</span></div><div style="height:4px"></div><div class="se bb2" style="font-size:8px">✅ CONFIRM PICKUP</div></div></div>
+            <div class="cap"><div class="ctg2 bt">① Confirm</div><p>Mark as done</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--green);font-family:'JetBrains Mono',monospace">✅ Done</span></div>
+            <div class="fbd"><div class="se mok" style="margin-bottom:6px">Order Completed!</div><div class="se biz-card">📨 Customer notified<br><span style="font-size:7.5px;color:var(--muted)">Order #2031 closed</span></div></div></div>
+            <div class="cap"><div class="ctg2 bt">② Complete</div><p>Customer notified</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B8 Inventory -->
+  <div class="biz-panel" id="p-b8">
+    <div class="shdr"><div class="snum bl">8</div><div class="shdr-t"><h2>Update Inventory</h2><p>System automatically reduces stock count — order complete & inventory updated</p></div></div>
+    <div class="tc">
+      <div class="card bc">
+        <div class="ctag">2) Interaction Design Flow</div><h3>Automatic Inventory Update</h3>
+        <div class="intf">
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Automatically reduces inventory count for the sold item</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">If quantity reaches 0 → listing is automatically removed from Browse</div></div></div>
+          <div class="intr"><div class="inti s">S</div><div class="intb"><div class="intw s">System</div><div class="intt">Generates sales summary for the business dashboard</div></div></div>
+          <div class="intr"><div class="inti b">B</div><div class="intb"><div class="intw b">Business</div><div class="intt">Views analytics: items sold, money earned, waste reduced 🌿</div></div></div>
+        </div>
+      </div>
+      <div class="card bc">
+        <div class="ctag">3) UI Sketch</div><h3>Inventory Dashboard</h3>
+        <div class="sksc">
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Inventory</span></div>
+            <div class="fbd">
+              <div class="se biz-card">Fresh Salad<br><span style="font-size:7.5px">Stock: 5 → <b style="color:var(--green)">4</b> ✅</span></div>
+              <div class="se mok" style="font-size:8px;margin-bottom:6px">1 sold · -$6.00 saved</div>
+              <div class="se warn">🌿 Waste reduced!</div>
+            </div></div>
+            <div class="cap"><div class="ctg2 bt">① Updated</div><p>Stock auto-reduced</p></div>
+          </div></div>
+          <div class="fa b">→</div>
+          <div class="fg"><div>
+            <div class="uf biz-frame"><div class="fb bb"><div class="fds"><span></span><span></span><span></span></div><span style="font-size:8px;color:var(--blue);font-family:'JetBrains Mono',monospace">Analytics</span></div>
+            <div class="fbd">
+              <div style="font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:5px">TODAY</div>
+              <div class="se biz-card">✅ 3 orders<br>💰 $18 earned<br>🌿 1.5 kg saved</div>
+              <div class="se bb2" style="font-size:8px">+ LIST MORE FOOD</div>
+            </div></div>
+            <div class="cap"><div class="ctg2 bt">② Summary</div><p>Daily analytics</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="flogo">🌿 FoodSave</div>
+  <p>Smart Food Waste Reduction Platform</p>
+  <p>Freshmen Capstone Project · Section 3 · Assignment #9 — Interaction Design & UI Sketch</p>
+</footer>
+
+<script>
+  /* ── Particles ── */
+  const em=['🌿','🥗','🍃','🥐','🥙','🌱','♻️','🍀'];
+  const pc=document.getElementById('ptc');
+  for(let i=0;i<16;i++){
+    const el=document.createElement('div'); el.className='particle';
+    const s=18+Math.random()*14;
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${s}px;animation-duration:${14+Math.random()*16}s;animation-delay:${-Math.random()*22}s`;
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    pc.appendChild(el);
+  }
+
+  /* ── Labels ── */
+  const lbl={ov:'Overview',la:'A — Login',lb:'B — Browse Offers',lc:'C — Select Food',ld:'D — Add to Cart',le:'E — Checkout',lf:'F — Payment',lg:'G — Confirmation 🎉'};
+  const blbl={bov:'Business Overview',b1:'1 — Business Login',b2:'2 — Upload Food',b3:'3 — Set Discount',b4:'4 — Publish Offer',b5:'5 — Order Received?',b6:'6 — Prepare Delivery',b7:'7 — Confirm Pickup',b8:'8 — Update Inventory ✅'};
+
+  /* ── Active CSS rule for panels ── */
+  /* Override: .step-panel.active and .biz-panel.active must be block */
+  const styleEl = document.createElement('style');
+  styleEl.textContent = '.step-panel.active{display:block!important}.biz-panel.active{display:block!important}';
+  document.head.appendChild(styleEl);
+
+  /* ── MODE SWITCH ── */
+  function setMode(m) {
+    /* tabs */
+    document.getElementById('tab-cust').classList.toggle('active', m==='cust');
+    document.getElementById('tab-biz').classList.toggle('active',  m==='biz');
+    /* nav rows */
+    document.getElementById('nav-cust').style.display = m==='cust' ? 'contents' : 'none';
+    document.getElementById('nav-biz').style.display  = m==='biz'  ? 'contents' : 'none';
+    /* sections */
+    document.getElementById('cust-sec').style.display = m==='cust' ? 'block' : 'none';
+    document.getElementById('biz-sec').style.display  = m==='biz'  ? 'block' : 'none';
+
+    const sec = m==='cust' ? document.getElementById('cust-sec') : document.getElementById('biz-sec');
+    sec.scrollIntoView({behavior:'smooth', block:'start'});
+    toast(m==='cust' ? '👤 Customer Flow' : '🏪 Business Flow');
+  }
+
+  /* ── CUSTOMER STEP ── */
+  function go(id) {
+    /* hide all customer panels */
+    document.querySelectorAll('.step-panel').forEach(p => {
+      p.classList.remove('active');
+      p.style.display = 'none';
+    });
+    /* show target */
+    const target = document.getElementById('p-' + id);
+    if (target) { target.classList.add('active'); target.style.display = 'block'; }
+
+    /* flow strip highlight */
+    document.querySelectorAll('#cfs .flow-node').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('#cfs .flow-node[data-step="' + id + '"]').forEach(n => n.classList.add('active'));
+
+    /* nav highlight */
+    document.querySelectorAll('#nav-cust .nav-step').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('#nav-cust .nav-step[data-step="' + id + '"]').forEach(n => n.classList.add('active'));
+
+    toast(lbl[id] || id);
+    document.getElementById('cust-sec').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ── BUSINESS STEP ── */
+  function goBiz(id) {
+    /* hide all biz panels */
+    document.querySelectorAll('.biz-panel').forEach(p => {
+      p.classList.remove('active');
+      p.style.display = 'none';
+    });
+    /* show target */
+    const target = document.getElementById('p-' + id);
+    if (target) { target.classList.add('active'); target.style.display = 'block'; }
+
+    /* flow strip highlight */
+    document.querySelectorAll('#bfs .flow-node').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('#bfs .flow-node[data-bstep="' + id + '"]').forEach(n => n.classList.add('active'));
+
+    /* nav highlight */
+    document.querySelectorAll('#nav-biz .nav-step').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('#nav-biz .nav-step[data-bstep="' + id + '"]').forEach(n => n.classList.add('active'));
+
+    toast(blbl[id] || id);
+    document.getElementById('biz-sec').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ── TOAST ── */
+  let tt;
+  function toast(msg) {
+    clearTimeout(tt);
+    const t = document.getElementById('toast');
+    document.getElementById('tmsg').textContent = msg;
+    t.classList.add('show');
+    tt = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* ── INIT: explicitly set initial state on page load ── */
+  window.addEventListener('DOMContentLoaded', () => {
+    /* Customer panels: hide all, show overview */
+    document.querySelectorAll('.step-panel').forEach(p => { p.style.display='none'; p.classList.remove('active'); });
+    const ov = document.getElementById('p-ov');
+    if(ov){ ov.style.display='block'; ov.classList.add('active'); }
+
+    /* Biz panels: hide all, show bov */
+    document.querySelectorAll('.biz-panel').forEach(p => { p.style.display='none'; p.classList.remove('active'); });
+    const bov = document.getElementById('p-bov');
+    if(bov){ bov.style.display='block'; bov.classList.add('active'); }
+
+    /* Sections: customer visible, biz hidden */
+    document.getElementById('cust-sec').style.display = 'block';
+    document.getElementById('biz-sec').style.display  = 'none';
+
+    /* Nav: customer visible */
+    document.getElementById('nav-cust').style.display = 'contents';
+    document.getElementById('nav-biz').style.display  = 'none';
+  });
+</script>
+</body>
+</html>
